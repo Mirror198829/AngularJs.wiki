@@ -125,6 +125,8 @@ app.directive('nlTest',function(){
 将调用事件放入`angular context执行环境`，从而触发$digest,这也是为什么对第三方库需要手动 $apply，ng内置事件指令已经将$apply封装其中
 ### $digest
 作用：遍历 `$watch 队列`，进行`dirty-checking`,如有变化，DOM发生变化
+> 最佳实践
+* 将控制器命名为[Name]Controller而不是[Name]Ctrl是一个最佳实践
 
 
 
