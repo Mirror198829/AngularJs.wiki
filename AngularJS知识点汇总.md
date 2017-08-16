@@ -127,6 +127,7 @@ app.directive('nlTest',function(){
 作用：遍历 `$watch 队列`，进行`dirty-checking`,如有变化，DOM发生变化
 > 最佳实践
 * 将控制器命名为[Name]Controller而不是[Name]Ctrl是一个最佳实践
+* 控制器应尽可能短小精悍，在控制器中建议不要操作dom，复杂的逻辑放入指令和服务中
 
 
 
