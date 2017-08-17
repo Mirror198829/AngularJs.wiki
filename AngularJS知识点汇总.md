@@ -134,7 +134,10 @@ $on,$emit,$broadcast
 (1) 子scope中的控制器通过$scope.$emit注册一个向上传播事件 <br/>
 (2) 该事件会经过每一层父scope,但是每一层父scope不会处理 <br/>
 (3) 父要处理，需要在父scope上使用$scope.$on监听
-* **父 ——> 子** $broadcast
+* **父 ——> 子** $broadcast<br/>
+从父到子，跟子集到父级一样，使用同样用$broadcast注册时间，用 $on 监听着
+* **兄弟间** <br/>
+拥有同个父scope的子级scope之间，也就是兄弟/相邻scope之间的通信，其实是借助共同父级传递消息的
 ## 指令与指令通信
 ## 控制器与指令通信
 # 脏检查工作过程
