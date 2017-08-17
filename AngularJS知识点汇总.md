@@ -115,6 +115,28 @@ app.directive('nlTest',function(){
 * .ng-invalid{}
 * .ng-pristine{}
 * .ng-dirty{}
+# 指令、控制器通信
+通信方式共有以下几种方式：
+1. 基于scope继承的方式
+2. 基于event传播的方式
+3. service的方式
+## 控制器与控制器通信
+1. 基于scope继承的方式（父子）
+* 基本类型：<br/>
+（1）初始子继承父，父变子变 <br/>
+（2）子变**父不变**，而后父变**子不变**
+* 引用类型：<br/>
+（1）初始子继承父，父变子变 <br/>
+（2）子变**父变**，而后父变**子变**
+2. 基于event传播方式 （父子，兄弟） <br/>
+$on,$emit,$broadcast
+* **子 ——> 父** $emit 
+(1) 子scope中的控制器通过$scope.$emit注册一个向上传播事件 <br/>
+(2) 该事件会经过每一层父scope,但是每一层父scope不会处理
+(3) 父要处理，需要在父scope上使用$scope.$on监听
+* **父 ——> 子** $broadcast
+## 指令与指令通信
+## 控制器与指令通信
 # 脏检查工作过程
 参考文档： http://www.angularjs.cn/A0a6
 ### $watch
