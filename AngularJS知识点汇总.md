@@ -130,9 +130,9 @@ app.directive('nlTest',function(){
 （2）子变**父变**，而后父变**子变**
 2. 基于event传播方式 （父子，兄弟） <br/>
 $on,$emit,$broadcast
-* **子 ——> 父** $emit 
+* **子 ——> 父** $emit  <br/>
 (1) 子scope中的控制器通过$scope.$emit注册一个向上传播事件 <br/>
-(2) 该事件会经过每一层父scope,但是每一层父scope不会处理
+(2) 该事件会经过每一层父scope,但是每一层父scope不会处理 <br/>
 (3) 父要处理，需要在父scope上使用$scope.$on监听
 * **父 ——> 子** $broadcast
 ## 指令与指令通信
