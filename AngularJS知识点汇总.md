@@ -30,7 +30,7 @@ app.config(function($urlRouterProvider, $stateProvider) {
     })
 });
 ```
-## 点击样式
+## active样式
 `<li  ui-sref-active="active"><a ui-sref="relation">控制器指令通信</a></li>`
 ## 页面跳转
 html跳转
@@ -47,6 +47,18 @@ app.controller('viewController',['$scope','$state',function($scope,$state){
 }]);
 ```
 ## 路由嵌套
+``` javascript
+$stateProvider
+   .state("uiView", {
+      url: "/uiView",
+      templateUrl: "src/template/uiView.html",
+      controller:'viewController'
+    })
+    .state("uiView.ng",{         //嵌套路由：在父路由状态下后“.子路由名称”
+      url:"/vue",
+      template:"<div>我是ng</div>",
+    })
+```
 ## 传参
 # 指令
 ## 指令示例
