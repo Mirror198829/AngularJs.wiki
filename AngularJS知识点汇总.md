@@ -78,7 +78,9 @@ app.controller('ngController',['$scope','$stateParams',function($scope,$statePar
 }])
 ```
 ### ui-sref传参
-`<li ui-sref-active="active"><a ui-sref=".ng({id:'我是通过ui-sref传递的参数'})">AngularJs</a></li>`
+``` html
+<li ui-sref-active="active"><a ui-sref=".ng({id:'我是通过ui-sref传递的参数'})">AngularJs</a></li>
+```
 ### $state.go传参
 `$state.go('uiView.ng',{id:'我是通过$state.go()传递的参数'})`
 ### href传参
