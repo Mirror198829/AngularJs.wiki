@@ -1,4 +1,53 @@
 # AngularJs1 知识点
+# 路由
+## 基本配置代码
+html
+``` html
+<li  ui-sref-active="active"><a ui-sref="uiView.vue">路由</a></li>
+<li  ui-sref-active="active"><a ui-sref="directive">组件篇</a></li>
+<li  ui-sref-active="active"><a ui-sref="relation">控制器指令通信</a></li>
+
+<div ui-view></div>
+```
+javascript
+``` javascript
+app.config(function($urlRouterProvider, $stateProvider) {
+  $urlRouterProvider.otherwise("/relation");
+  $stateProvider
+    .state("uiView", {
+      url: "/uiView",
+      templateUrl: "src/template/uiView.html"
+    })
+    .state("ngForm",{
+      url:'/ngFormDemo',
+      templateUrl:"src/template/ngForm.html"})
+    .state("bootstrap",{
+      url:'/bootstrap',
+      templateUrl:'src/template/bootstrap.html'})
+    .state("404",{
+      url:"/404",
+      template:"<h1 style='text-align:center;margin-top:100px'>I am sorry,找不到页面,404了哟</h1>"
+    })
+});
+```
+## 点击样式
+`<li  ui-sref-active="active"><a ui-sref="relation">控制器指令通信</a></li>`
+## 页面跳转
+html跳转
+``` html
+<a href="#/angularJs”>AngularJs详情</a> 
+<a ui-sref="angularjs">AngularJs详情</a>
+```
+js跳转
+``` javascript
+app.controller('viewController',['$scope','$state',function($scope,$state){
+  $scope.goToNg=function(){
+    $state.go('uiView.ng');
+  }
+}]);
+```
+## 路由嵌套
+## 传参
 # 指令
 ## 指令示例
 ``` html
