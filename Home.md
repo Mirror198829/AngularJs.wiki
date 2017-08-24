@@ -1,1 +1,1 @@
-Welcome to the AngularJs wiki!
+本Wiki帮助梳理angularJs核心知识点，欢迎大家补充
