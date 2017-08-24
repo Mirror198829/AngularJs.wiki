@@ -60,6 +60,39 @@ $stateProvider
     })
 ```
 ## 传参
+### 通过config传参
+route.js
+``` javascript
+.state("uiView.ng",{
+      url:"/ng",
+      template:"<div>我是AngularJs,我获取到的参数 Id为:{{Id}}</div>",
+      controller:'ngController',
+      params:{
+        id:{value:'"通过路由配置传递的参数Id"'}
+      }
+})
+```
+``` javascript
+app.controller('ngController',['$scope','$stateParams',function($scope,$stateParams){
+  $scope.Id=$stateParams.id;
+}])
+```
+### ui-sref传参
+`<li ui-sref-active="active"><a ui-sref=".ng({id:'我是通过ui-sref传递的参数'})">AngularJs</a></li>`
+### $state.go传参
+`$state.go('uiView.ng',{id:'我是通过$state.go()传递的参数'})`
+### href传参
+``` html
+<li ui-sref-active="active"><a href="#/uiView/ng/'我是通过href来传参的'">AngularJs</a></li>
+```
+route.js
+``` javascript
+.state("uiView.ng",{
+      url:"/ng/:id",
+      template:"<div>我是AngularJs,我获取到的参数 Id为:{{Id}}</div>",
+      controller:'ngController'
+})
+```
 # 指令
 ## 指令示例
 ``` html
